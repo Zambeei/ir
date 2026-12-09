@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Pedidos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/pedidos.css') }}">
+    <style>
+        * {
+    box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        padding: 30px;
+        background: #D6CCC2;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    main {
+        max-width: 950px;
+        margin: 0 auto;
+        padding: 28px;
+        background: #fffaf5;
+        border-radius: 16px;
+    }
+
+    .retangulo {
+        background: #eee6df;
+        padding: 40px;
+        text-align: center;
+        border-radius: 12px;
+    }
+
+    .quadrado {
+        width: 80px;
+        height: 80px;
+        margin: auto;
+        border: 2px solid #4b3b35;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 40px;
+        color: #4b3b35;
+    }
+
+    h1 {
+        color: #4b3b35;
+        font-family: Georgia, serif;
+    }
+
+    a {
+        color: white;
+        background: #4b3b35;
+        padding: 12px;
+        border-radius: 8px;
+        text-decoration: none;
+        display: inline-block;
+    }
+    </style>
+
+</head>
+<body>
+
+    <a href="{{('home')}}">Voltar para o Início</a>
+    <h1>Lista de Pedidos</h1>
+
+    {% if pedidos %}
+        <table border="1">
+            <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Data</th>
+                <th>Status</th>
+                <th>Valor Total</th>
+            </tr>
+            {% for pedido in pedidos %}
+            <tr>
+                <td>{{ pedido.pedido_id }}</td>
+                <td>{{ pedido.nome_cliente }}</td>
+                <td>{{ pedido.data_pedido }}</td>
+                <td>{{ pedido.status }}</td>
+                <td>R$ {{ pedido.valor_total }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>Nenhum pedido encontrado no banco de dados.</p>
+    {% endif %}
+
+</body>
+</html>

@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Compra | Ateliê Íris</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #D6CCC2;
+            color: #22223b;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        main {
+            max-width: 950px;
+            margin: auto;
+            padding: 28px;
+            background: #fffaf5;
+            border-radius: 16px;
+            box-shadow: 0 5px 18px rgba(34,34,59,.14);
+        }
+
+        h1, h2, h3 { color: #4b3b35; }
+
+        h1 {
+            font-family: Georgia, serif;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .botao-inicio {
+            display: inline-block;
+            padding: 13px 18px;
+            background: #22223b;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .conteudo {
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+        }
+
+        .lado-esquerdo { flex: 2; min-width: 0; }
+
+        .lado-direito {
+            flex: 1;
+            min-width: 220px;
+            padding: 20px;
+            background: #eee6df;
+            border-radius: 12px;
+        }
+
+        .produto {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #d6ccc2;
+        }
+
+        .imagem {
+            width: 112px;
+            height: 135px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .informacoes-produto h3 { margin-top: 0; }
+        .informacoes-produto p { margin: 7px 0; }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #4b3b35;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            border: 1px solid #d6ccc2;
+            border-radius: 8px;
+            background: white;
+            font-size: 15px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #4b3b35;
+        }
+
+        .aviso {
+            margin-top: 12px;
+            padding: 12px;
+            background: #eee6df;
+            border-radius: 8px;
+            color: #6b554b;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 22px;
+            background: #4b3b35;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        button:hover { background: #6b554b; }
+
+        .total {
+            text-align: right;
+            color: #4b3b35;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #d6ccc2;
+            margin: 18px 0;
+        }
+
+        @media(max-width: 650px) {
+            body { padding: 12px; }
+            main { padding: 16px; }
+            .conteudo { flex-direction: column; }
+            .lado-esquerdo, .lado-direito { width: 100%; }
+            .imagem { width: 95px; height: 120px; }
+        }
+    </style>
+</head>
+
+<body>
+<main>
+
+    <h1>Finalizar Compra</h1>
+
+    <a href="{{ url_for('home') }}" class="botao-inicio">
+        Voltar para a página inicial
+    </a>
+
+    <div class="conteudo">
+
+        <section class="lado-esquerdo">
+            <h2>Resumo dos produtos</h2>
+
+            {% for item in itens %}
+            <div class="produto">
+
+                {% if item.imagem %}
+                <img
+                    class="imagem"
+                    src="{{ url_for('static', filename=item.imagem) }}"
+                    alt="{{ item.produto }}"
+                >
+                {% endif %}
+
+                <div class="informacoes-produto">
+                    <h3>{{ item.produto }}</h3>
+
+                    <p>Quantidade: {{ item.quantidade }}</p>
+
+                    <p>
+                        Preço: R$ {{ "{:,.2f}".format(item.preco|float).replace(",", "X").replace(".", ",").replace("X", ".") }}
+                    </p>
+
+                    <p>
+                        Subtotal: R$
+                        {{ "{:,.2f}".format(item.preco|float * item.quantidade|int).replace(",", "X").replace(".", ",").replace("X", ".") }}
+                    </p>
+                </div>
+            </div>
+            {% endfor %}
+
+            <form method="POST" action="{{ url_for('finalizar_compra') }}">
+
+                <h2>Dados para entrega</h2>
+
+                <label for="nome">Nome completo:</label>
+                <input
+                    type="text"
+                    id="nome"
+                    name="nome"
+                    placeholder="Digite seu nome completo"
+                    required
+                >
+
+                <label for="endereco">Endereço:</label>
+                <input
+                    type="text"
+                    id="endereco"
+                    name="endereco"
+                    placeholder="Digite seu endereço completo"
+                    required
+                >
+
+                <h2>Forma de pagamento</h2>
+
+                <label for="pagamento">Escolha como deseja pagar:</label>
+
+                <select name="pagamento" id="pagamento" required>
+                    <option value="">Selecione uma opção</option>
+                    <option value="Pix">Pix</option>
+                    <option value="Cartão">Cartão</option>
+                </select>
+
+                <p class="aviso">
+                    Ao continuar, você será direcionado para uma página
+                    separada com a demonstração da forma de pagamento escolhida.
+                </p>
+
+                <button type="submit">Continuar para pagamento</button>
+            </form>
+        </section>
+
+        <aside class="lado-direito">
+            <h2>Resumo do pedido</h2>
+
+            <p>
+                Subtotal: R$ {{ "{:,.2f}".format(total|float).replace(",", "X").replace(".", ",").replace("X", ".") }}
+            </p>
+
+            <hr>
+
+            <h3 class="total">
+                Total: R$ {{ "{:,.2f}".format(total|float).replace(",", "X").replace(".", ",").replace("X", ".") }}
+            </h3>
+        </aside>
+
+    </div>
+</main>
+</body>
+</html>

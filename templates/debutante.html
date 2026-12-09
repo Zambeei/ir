@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vestidos de Debutante</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+
+    <style>
+        /* FORMULÁRIO DO CARRINHO */
+
+        .form-carrinho {
+            margin-top: 15px;
+        }
+
+        .btn-carrinho {
+            width: 100%;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 8px;
+            background-color: #4b3b35;
+            color: white;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-carrinho:hover {
+            background-color: #6b5147;
+        }
+
+        /* BOTÕES DO TOPO */
+
+        .acoes-topo {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .acoes-topo .link-inicio,
+        .acoes-topo .link-carrinho {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            min-height: 46px;
+            padding: 10px 16px;
+            margin: 0;
+            border: none;
+            border-radius: 8px;
+            background-color: #22223b;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            line-height: 1.2;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .acoes-topo .link-inicio:hover,
+        .acoes-topo .link-carrinho:hover {
+            background-color: #393957;
+            transform: translateY(-2px);
+        }
+
+        /* FONTE */
+
+        body h1 {
+            font-family: "Quicksand", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 600;
+            font-style: normal;
+        }
+
+        /* PÁGINA */
+
+        body {
+            background-color: #D6CCC2;
+            color: #22223b;
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0 30px;
+        }
+
+        /* CABEÇALHO */
+
+        header {
+            background: linear-gradient(135deg, #fffaf5, #e8ddd5);
+            padding: 35px 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            border-radius: 18px;
+            box-shadow: 0 6px 18px rgba(34, 34, 59, 0.15);
+            position: relative;
+        }
+
+        .subtitulo {
+            display: block;
+            color: #8a7165;
+            font-size: 0.75rem;
+            font-weight: bold;
+            letter-spacing: 4px;
+            margin-bottom: 12px;
+        }
+
+        /* TÍTULO BOUTIQUE */
+
+        header h1 {
+            color: #4b3b35;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 3.1rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin: 0;
+            position: relative;
+        }
+
+        header h1::before {
+            content: "";
+            display: block;
+            width: 90px;
+            height: 1px;
+            background-color: #b49a8c;
+            margin: 0 auto 15px;
+        }
+
+        header h1::after {
+            content: "✦  ATELIÊ IRÍS  ✦";
+            display: block;
+            color: #a58b7d;
+            font-family: "Quicksand", sans-serif;
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 4px;
+            margin-top: 15px;
+        }
+
+        /* DESCRIÇÃO */
+
+        header p {
+            color: #5c514b;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            font-style: italic;
+            max-width: 650px;
+            margin: 15px auto 0;
+        }
+
+        header strong {
+            color: #22223b;
+            font-style: normal;
+        }
+
+        header::after {
+            content: "";
+            display: block;
+            width: 70px;
+            height: 3px;
+            background-color: #22223b;
+            margin: 20px auto 0;
+            border-radius: 10px;
+        }
+
+        /* TÍTULOS */
+
+        h2 {
+            margin-top: 30px;
+        }
+
+        h3 {
+            color: #4a4e69;
+            margin-top: 30px;
+        }
+
+        /* MENU */
+
+        nav {
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        nav ul {
+            padding-left: 20px;
+        }
+
+        nav a {
+            color: #22223b;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* GRID DOS VESTIDOS */
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* CARD DOS VESTIDOS */
+
+        .vestido {
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+        .vestido:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 7px 16px rgba(0, 0, 0, 0.20);
+        }
+
+        .vestido img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .vestido p {
+            line-height: 1.5;
+        }
+
+        /* TABELA DE TAMANHOS */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            margin-bottom: 30px;
+        }
+
+        th,
+        td {
+            border: 1px solid #22223b;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #22223b;
+            color: white;
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 800px) {
+
+            .grid-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 500px) {
+
+            body {
+                padding: 0 15px;
+            }
+
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 30px 20px;
+            }
+
+            header h1 {
+                font-size: 2.2rem;
+            }
+
+            header p {
+                font-size: 1rem;
+            }
+
+            .subtitulo {
+                font-size: 0.65rem;
+                letter-spacing: 2px;
+            }
+
+            .acoes-topo {
+                gap: 10px;
+            }
+
+            .acoes-topo .link-inicio,
+            .acoes-topo .link-carrinho {
+                padding: 10px 12px;
+                font-size: 0.85rem;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <h1>Vestidos de Debutante</h1>
+
+        <p>
+            O Ateliê Íris quer ser uma
+            <strong><em>fábrica de lembranças.</em></strong>
+
+            Sabemos que, após os 15 anos, as meninas se
+            <em>tornam mulheres</em>, e queremos que esse
+            <strong>momento seja muito especial para nossas clientes.</strong>
+
+            Sabemos que todas elas têm
+            <strong><em>um estilo ideal</em></strong>
+            para acompanhá-las nessa data, e é por isso que
+            os nossos vestidos tentam atender a vários gostos,
+            para alcançar os desejos de cada uma.
+
+            Afinal, só se faz <em>15 anos uma vez!</em>
+        </p>
+
+    </header>
+
+    <!-- BOTÕES DO TOPO -->
+
+    <div class="acoes-topo">
+
+        <a class="link-inicio" href="{{ url_for('home') }}">
+            Voltar para a página inicial
+        </a>
+
+        <a class="link-carrinho" href="{{ url_for('carrinho') }}">
+            🛒 Ver carrinho
+        </a>
+
+    </div>
+
+    <h2>Modelos</h2>
+
+    <nav>
+
+        <h3>Pegue um atalho!</h3>
+
+        <ul>
+
+            <li>
+                <a href="#Tule">Tule</a>
+            </li>
+
+            <li>
+                <a href="#Cetim">Cetim</a>
+            </li>
+
+            <li>
+                <a href="#Renda">Renda</a>
+            </li>
+
+            <li>
+                <a href="#Tamanho">Tamanhos</a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <!-- =========================
+         TULE
+    ========================= -->
+
+    <h3 id="Tule">Vestidos de Tule</h3>
+
+    <div class="grid-container">
+
+        <div class="vestido">
+
+            <img src="{{ url_for('static', filename='Catalogo_Debutante/img_rose.jpeg') }}" alt="Vestido Rosé">
+
+            <p>
+
+                <strong>Vestido Debutante Rosé</strong>
+                — Preço: R$ 1.890,00
+
+                <br><br>
+
+            </p>
+
+            <a href="{{ url_for('detalhes_vestido', produto_id=22) }}" style="background-color: #9e846e;
+                      color: white;
+                      padding: 12px 25px;
+                      border-radius: 8px;
+                      text-decoration: none;
+                      display: inline-block;
+                      font-weight: bold;
+                      font-size: 15px;">
+                Ver vestido
+            </a>
+
+        </div>
+
+        <div class="vestido">
+
+            <img src="{{ url_for('static', filename='Catalogo_Debutante/img V_azul.jpeg') }}" alt="Vestido Tule Azul">
+
+            <p>
+
+                <strong>Vestido Princesa Azul</strong>
+                — Preço: R$ 2.190,00
+
+                <br><br>
+
+            </p>
+
+            <a href="{{ url_for('detalhes_vestido', produto_id=23) }}" style="background-color: #9e846e;
+                      color: white;
+                      padding: 12px 25px;
+                      border-radius: 8px;
+                      text-decoration: none;
+                      display: inline-block;
+                      font-weight: bold;
+                      font-size: 15px;">
+                Ver vestido
+            </a>
+
+        </div>
+
+        <div class="vestido">
+
+            <img src="{{ url_for('static', filename='Catalogo_Debutante/img_V_sereia.jpeg') }}"
+                alt="Vestido Tule Sereia">
+
+            <p>
+
+                <strong>Vestido Sereia Lavanda</strong>
+                — Preço: R$ 1.999,00
+
+                <br><br>
+
+            </p>
+
+            <a href="{{ url_for('detalhes_vestido', produto_id=24) }}" style="background-color: #9e846e;
+                      color: white;
+                      padding: 12px 25px;
+                      border-radius: 8px;
+                      text-decoration: none;
+                      display: inline-block;
+                      font-weight: bold;
+                      font-size: 15px;">
+                Ver vestido
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+         CETIM
+    ========================= -->
+
+    <h3 id="Cetim">Vestidos de Cetim</h3>
+
+    <div class="grid-container">
+
+        <div class="vestido">
+
+            <img src="{{ url_for('static', filename='Catalogo_Debutante/img_VC_azul.jpeg') }}"
+                alt="Vestido Azul Celeste">
+
+            <p>
+
+                <strong>Vestido Azul Celeste</strong>
+                — Preço: R$ 1.890,00
+
+                <br><br>
+
+            </p>
+
+            <a href="{{ url_for('detalhes_vestido', produto_id=25) }}" style="background-color: #9e846e;
+                      color: white;
+                      padding: 12px 25px;
+                      border-radius: 8px;
+                      text-decoration: none;
+                      display: inline-block;
+                      font-weight: bold;
+                      font-size: 15px;">
+                Ver vestido
+            </a>
+
+        </div>
+
+        <div class="vestido">
+
+            <img src="{{ url_for('static', filename='Catalogo_Debutante/img_VC_rosa.jpeg') }}" alt="Cetim Rosé">
+
+            <p>
+
+                <strong>Vestido Princesa Rosé</strong>
+                — Preço: R$ 2.190,00
+
+                <br><br>
+
+            </p>
+
+            <a href="{{ url_for('detalhes_vestido', produto_id=26) }}" style="background-color: #9e846e;
+                      color: white;
+                      padding: 12px 25px;
+                      border-radius: 8px;
+                      text-decoration: none;
+                      display: inline-block;
+                      font-weight: bold;
+                      font-size: 15px;">
+                Ver vestido
+            </a>
+
+        </div>
+
+        <div class="vestido">
+
+            <img src="{{ url_for('static', filename='Catalogo_Debutante/img_VC_bordo.png') }}" alt="Renda Azul">
+
+            <p>
+
+                <strong>Vestido Princesa Evasé Bordô</strong>
+                — Preço: R$ 3.390,00
+
+                <br><br>
+
+            </p>
+
+            <a href="{{ url_for('detalhes_vestido', produto_id=27) }}" style="background-color: #9e846e;
+                      color: white;
+                      padding: 12px 25px;
+                      border-radius: 8px;
+                      text-decoration: none;
+                      display: inline-block;
+                      font-weight: bold;
+                      font-size: 15px;">
+                Ver vestido
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+         RENDA
+    ========================= -->
+
+    <h3 id="Renda">Vestidos de Renda</h3>
+
+    <div class="grid-container">
+
+        <div class="vestido">
+
+            <img src="{{ url_for('static', filename='Catalogo_Debutante/img_R_azul.jpeg') }}" alt="Renda Azul">
+
+            <p>
+
+                <strong>Vestido Princesa Azul Renda</strong>
+                — Preço: R$ 2.390,00
+
+                <br><br>
+
+            </p>
+
+            <a href="{{ url_for('detalhes_vestido', produto_id=28) }}" style="background-color: #9e846e;
+                      color: white;
+                      padding: 12px 25px;
+                      border-radius: 8px;
+                      text-decoration: none;
+                      display: inline-block;
+                      font-weight: bold;
+                      font-size: 15px;">
+                Ver vestido
+            </a>
+
+        </div>
+
+        <div class="vestido">
+
+            <img src="{{ url_for('static', filename='Catalogo_Debutante/img_R_roxo.jpeg') }}" alt="Renda Roxo">
+
+            <p>
+
+                <strong>Vestido Sereia Lilás</strong>
+                — Preço: R$ 2.290,00
+
+                <br><br>
+
+            </p>
+
+            <a href="{{ url_for('detalhes_vestido', produto_id=29) }}" style="background-color: #9e846e;
+                      color: white;
+                      padding: 12px 25px;
+                      border-radius: 8px;
+                      text-decoration: none;
+                      display: inline-block;
+                      font-weight: bold;
+                      font-size: 15px;">
+                Ver vestido
+            </a>
+
+        </div>
+
+        <div class="vestido">
+
+            <img src="{{ url_for('static', filename='Catalogo_Debutante/img_R_verd.jpeg') }}" alt="Renda Verde">
+
+            <p>
+
+                <strong>Vestido Evasé Verde-Sálvia</strong>
+                — Preço: R$ 2.199,00
+
+                <br><br>
+
+
+            </p>
+
+            <a href="{{ url_for('detalhes_vestido', produto_id=30) }}" style="background-color: #9e846e;
+                      color: white;
+                      padding: 12px 25px;
+                      border-radius: 8px;
+                      text-decoration: none;
+                      display: inline-block;
+                      font-weight: bold;
+                      font-size: 15px;">
+                Ver vestido
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+         TAMANHOS
+    ========================= -->
+
+    <h2 id="Tamanho">Tamanhos</h2>
+    <h3>
+        Para ajustes de tamanho, entre em contato com nosso email : <a
+            href="mailto:atelieiris.senai@gmail.com">atelieiris.senai@gmail.com</a>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=atelieiris.senai@gmail.com" target="_blank">
+            Clique aqui!
+        </a>
+    </h3>
+
+    <table>
+
+        <tr>
+            <th>Tamanho</th>
+            <th>Busto</th>
+            <th>Cintura</th>
+            <th>Quadril</th>
+        </tr>
+
+        <tr>
+            <td>P</td>
+            <td>84–88 cm</td>
+            <td>66–70 cm</td>
+            <td>90–94 cm</td>
+        </tr>
+
+        <tr>
+            <td>M</td>
+            <td>89–93 cm</td>
+            <td>71–75 cm</td>
+            <td>95–99 cm</td>
+        </tr>
+
+        <tr>
+            <td>G</td>
+            <td>94–99 cm</td>
+            <td>76–81 cm</td>
+            <td>100–105 cm</td>
+        </tr>
+
+        <tr>
+            <td>GG</td>
+            <td>100–106 cm</td>
+            <td>82–88 cm</td>
+            <td>106–112 cm</td>
+        </tr>
+
+    </table>
+
+    <!-- SCRIPT DO CARRINHO -->
+
+    <script>
+
+        document.querySelectorAll(".form-carrinho").forEach(function (form) {
+
+            form.addEventListener("submit", async function (event) {
+
+                event.preventDefault();
+
+                const botao = form.querySelector("button");
+                const textoOriginal = botao.innerHTML;
+
+                botao.disabled = true;
+                botao.innerHTML = "Adicionando...";
+
+                try {
+
+                    const resposta = await fetch(form.action, {
+                        method: "POST",
+                        body: new FormData(form),
+                        headers: {
+                            "X-Requested-With": "XMLHttpRequest"
+                        }
+                    });
+
+                    const resultado = await resposta.json();
+
+                    alert(resultado.message);
+
+                } catch (erro) {
+
+                    alert("Não foi possível adicionar o vestido. Tente novamente.");
+
+                } finally {
+
+                    botao.disabled = false;
+                    botao.innerHTML = textoOriginal;
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>

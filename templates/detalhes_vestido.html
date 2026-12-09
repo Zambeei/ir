@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ vestido.modelo }} | Ateliê Íris</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background-color: #D6CCC2;
+            color: #22223b;
+            font-family: "Quicksand", sans-serif;
+        }
+
+        /* CABEÇALHO */
+
+        header {
+            background: linear-gradient(135deg, #fffaf5, #e8ddd5);
+            padding: 35px 20px;
+            text-align: center;
+            border-radius: 18px;
+            margin-bottom: 35px;
+            box-shadow: 0 6px 18px rgba(34, 34, 59, 0.12);
+        }
+
+        header h1 {
+            color: #4b3b35;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 3rem;
+            font-weight: normal;
+            margin: 0;
+        }
+
+        header h1::before {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 1px;
+            background-color: #b49a8c;
+            margin: 0 auto 15px;
+        }
+
+        header h1::after {
+            content: "✦ ATELIÊ ÍRIS ✦";
+            display: block;
+            color: #a58b7d;
+            font-family: "Quicksand", sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            margin-top: 15px;
+        }
+
+        header p {
+            color: #5c514b;
+            font-family: Georgia, serif;
+            font-style: italic;
+            margin-top: 15px;
+        }
+
+        /* BOTÃO VOLTAR */
+
+        .voltar {
+            display: inline-block;
+            margin-bottom: 25px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            background-color: #22223b;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .voltar:hover {
+            background-color: #4a4e69;
+            transform: translateY(-2px);
+        }
+
+        /* CONTAINER */
+
+        .detalhes-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            max-width: 1150px;
+            margin: auto;
+            padding: 40px;
+            background-color: #fffaf5;
+            border-radius: 20px;
+            box-shadow: 0 6px 20px rgba(34, 34, 59, 0.15);
+        }
+
+        /* IMAGEM */
+
+        .imagem-vestido {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .imagem-vestido img {
+            width: 100%;
+            max-height: 700px;
+            object-fit: contain;
+            display: block;
+            border-radius: 15px;
+            background-color: #f4ebe1;
+        }
+
+        /* INFORMAÇÕES */
+
+        .informacoes-vestido {
+            flex: 1;
+            min-width: 0;
+            padding: 15px;
+        }
+
+        .categoria {
+            color: #a58b7d;
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            font-weight: bold;
+        }
+
+        .informacoes-vestido h1 {
+            color: #4b3b35;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 2.5rem;
+            font-weight: normal;
+            line-height: 1.3;
+            margin: 18px 0;
+        }
+
+        .preco {
+            color: #22223b;
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .linha-decorativa {
+            width: 70px;
+            height: 3px;
+            background-color: #b49a8c;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .descricao {
+            color: #5c514b;
+            font-size: 1rem;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        /* TAMANHOS */
+
+        .informacoes-vestido h4 {
+            color: #4b3b35;
+            margin-bottom: 15px;
+        }
+
+        .opcoes-tamanho {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .opcoes-tamanho label {
+            cursor: pointer;
+        }
+
+        .opcoes-tamanho input {
+            display: none;
+        }
+
+        .opcoes-tamanho span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border: 1px solid #b49a8c;
+            border-radius: 10px;
+            color: #4b3b35;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .opcoes-tamanho span:hover {
+            background-color: #e8ddd5;
+        }
+
+        .opcoes-tamanho input:checked + span {
+            background-color: #4b3b35;
+            color: white;
+            border-color: #4b3b35;
+        }
+
+        /* BOTÃO CARRINHO */
+
+        .botao-carrinho {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            background-color: #4b3b35;
+            color: white;
+            font-family: "Quicksand", sans-serif;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .botao-carrinho:hover {
+            background-color: #6b5147;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(75, 59, 53, 0.2);
+        }
+
+
+        /* BOTÃO VOLTAR AO MENU */
+
+        .btn-voltar {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 22px;
+            min-width: 175px;
+            border-radius: 10px;
+            background-color: #4b3b35;
+            color: white !important;
+            text-decoration: none !important;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            font-weight: normal;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .btn-voltar:hover {
+            background-color: #766057;
+            transform: translateY(-2px);
+        }
+
+
+        /* RODAPÉ */
+
+        footer {
+            text-align: center;
+            color: #5c514b;
+            margin-top: 35px;
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 850px) {
+
+            .detalhes-container {
+                flex-direction: column;
+                padding: 25px;
+                gap: 25px;
+            }
+
+            .imagem-vestido {
+                width: 100%;
+            }
+
+            .informacoes-vestido {
+                width: 100%;
+            }
+
+        }
+
+        @media (max-width: 500px) {
+
+            body {
+                padding: 15px;
+            }
+
+            header {
+                padding: 25px 15px;
+            }
+
+            header h1 {
+                font-size: 2.2rem;
+            }
+
+            .detalhes-container {
+                padding: 15px;
+            }
+
+            .informacoes-vestido {
+                padding: 10px;
+            }
+
+            .informacoes-vestido h1 {
+                font-size: 1.8rem;
+            }
+
+            .preco {
+                font-size: 1.6rem;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Detalhes do vestido</h1>
+
+        <p>
+            Encontre o modelo perfeito para seu momento especial.
+        </p>
+    </header>
+
+        <a href="{{ request.referrer or url_for('home') }}" class="voltar">
+        Catálogo de vestidos
+        </a>
+
+    <div class="detalhes-container">
+
+        <div class="imagem-vestido">
+
+            {% if vestido.imagem %}
+                <img src="{{ url_for('static', filename=vestido.imagem) }}" alt="{{ vestido.modelo }}">
+            {% else %}
+                <img src="{{ url_for('static', filename='imagens/sem-imagem.png') }}" alt="Imagem não disponível">
+            {% endif %}
+
+        </div>
+
+        <div class="informacoes-vestido">
+
+            <span class="categoria">
+                COLEÇÃO ATELIÊ ÍRIS
+            </span>
+
+            <h1>{{ vestido.modelo }}</h1>
+
+            <div class="linha-decorativa"></div>
+
+            <p class="preco">
+             R$ {{ "{:,.2f}".format(vestido.valor).replace(",", "X").replace(".", ",").replace("X", ".") }}
+            </p>
+
+                <p>{{ vestido.descricao }}</p>
+
+            <form action="{{ url_for('adicionar_carrinho') }}" method="POST">
+
+                <input type="hidden" name="produto_id"
+                       value="{{ vestido.produto_id }}">
+
+                <h4>Selecione seu tamanho:</h4>
+
+                <div class="opcoes-tamanho">
+
+                    
+                <div class="selecao-tamanho">
+
+                   
+
+                    <div class="opcoes-tamanho">
+
+                        <label class="opcao-tamanho">
+                            <input type="radio" name="tamanho" value="P" required>
+                            <span>P</span>
+                        </label>
+
+                        <label class="opcao-tamanho">
+                            <input type="radio" name="tamanho" value="M">
+                            <span>M</span>
+                        </label>
+
+                        <label class="opcao-tamanho">
+                            <input type="radio" name="tamanho" value="G">
+                            <span>G</span>
+                        </label>
+
+                        <label class="opcao-tamanho">
+                            <input type="radio" name="tamanho" value="GG">
+                            <span>GG</span>
+                        </label>
+                        <label class="opcao-tamanho">
+                            <input type="radio" name="tamanho" value="GG">
+                            <span>G1</span>
+                        </label>
+                        <label class="opcao-tamanho">
+                            <input type="radio" name="tamanho" value="GG">
+                            <span>G2</span>
+                        </label>
+                        <label class="opcao-tamanho">
+                            <input type="radio" name="tamanho" value="GG">
+                            <span>G3</span>
+                        </label>
+                        <label class="opcao-tamanho">
+                            <input type="radio" name="tamanho" value="GG">
+                            <span>G4</span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                </div>
+
+                <button type="submit" class="botao-carrinho">
+                    Adicionar ao carrinho
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Ateliê Íris — Uma fábrica de lembranças. ✦</p>
+    </footer>
+
+</body>
+
+</html>
+```

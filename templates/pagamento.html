@@ -1,0 +1,457 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamento | Ateliê Íris</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #D6CCC2;
+            color: #22223b;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        main {
+            max-width: 850px;
+            margin: auto;
+            padding: 30px;
+            background: #fffaf5;
+            border-radius: 16px;
+            box-shadow: 0 5px 18px rgba(34,34,59,.14);
+        }
+
+        h1, h2, h3 { color: #4b3b35; }
+
+        h1 {
+            font-family: Georgia, serif;
+            text-align: center;
+        }
+
+        .subtitulo {
+            text-align: center;
+            color: #6b554b;
+            margin-bottom: 30px;
+        }
+
+        .resumo, .area-pagamento {
+            background: #eee6df;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .resumo p { overflow-wrap: anywhere; }
+
+        .total {
+            text-align: right;
+            font-size: 20px;
+            font-weight: bold;
+            color: #4b3b35;
+        }
+
+        .area-pagamento { text-align: center; }
+
+        .qr-code {
+            width: 230px;
+            height: 230px;
+            max-width: 100%;
+            margin: 20px auto;
+            padding: 10px;
+            background: white;
+            border: 1px solid #d6ccc2;
+            display: grid;
+            grid-template-columns: repeat(21, 1fr);
+            grid-template-rows: repeat(21, 1fr);
+            gap: 1px;
+        }
+
+        .qr-celula { background: white; }
+        .qr-celula.escura { background: #22223b; }
+
+        .codigo-pix {
+            background: white;
+            padding: 15px;
+            border-radius: 9px;
+            margin: 15px 0;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        .cartao-demo {
+            max-width: 380px;
+            margin: 25px auto;
+            padding: 25px;
+            background: #22223b;
+            color: white;
+            border-radius: 15px;
+            text-align: left;
+        }
+
+        .cartao-demo p { color: white; }
+
+        .numero-cartao {
+            font-size: 21px;
+            letter-spacing: 2px;
+            margin: 30px 0;
+        }
+
+        .dados-cartao {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            font-size: 12px;
+        }
+
+        .editavel {
+            cursor: text;
+            outline: none;
+            border-radius: 2px;
+        }
+
+        .editavel:focus {
+            outline: 1px dashed rgba(255, 255, 255, 0.55);
+        }
+
+        .opcoes-cartao {
+            margin: 20px 0;
+        }
+
+        .opcoes-cartao label {
+            margin: 0 10px;
+            cursor: pointer;
+        }
+
+        .opcoes-cartao input {
+            accent-color: #4b3b35;
+        }
+
+        .parcelas {
+            margin: 20px 0;
+        }
+
+        .parcelas select {
+            padding: 11px;
+            border: 1px solid #c5b5aa;
+            border-radius: 8px;
+            background: white;
+            color: #22223b;
+            font-size: 15px;
+            margin-top: 10px;
+        }
+
+        .valor-parcela {
+            background: white;
+            color: #4b3b35;
+            padding: 14px;
+            margin: 18px auto;
+            border-radius: 9px;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .aviso {
+            color: #6b554b;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 18px;
+        }
+
+        .botao {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            background: #4b3b35;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .botao:hover { background: #6b554b; }
+        .botao-voltar { background: #22223b; }
+
+        @media(max-width: 600px) {
+            body { padding: 12px; }
+            main { padding: 18px; }
+            .area-pagamento { padding: 18px 12px; }
+        }
+    </style>
+</head>
+
+<body>
+<main>
+
+    <h1>Pagamento</h1>
+
+    <p class="subtitulo">
+        Ateliê Íris 
+    </p>
+
+    <div class="resumo">
+        <h2>Resumo do pedido</h2>
+
+        <p><strong>Cliente:</strong> {{ compra.nome }}</p>
+        <p><strong>Endereço:</strong> {{ compra.endereco }}</p>
+        <p><strong>Forma escolhida:</strong> {{ compra.pagamento }}</p>
+
+        <p>
+            <strong>Total de itens:</strong>
+            {{ compra.quantidade_itens }}
+        </p>
+
+        <hr>
+
+        <p class="total">
+            Total: R$ {{ "{:,.2f}".format(compra.total|float).replace(",", "X").replace(".", ",").replace("X", ".") }}
+        </p>
+    </div>
+
+    {% if compra.pagamento == "Pix" %}
+
+    <section class="area-pagamento">
+        <h2>Pagamento via Pix</h2>
+
+        <p>QR Code:</p>
+
+        <div class="qr-code" id="qrCode"></div>
+
+        <h3>Pix Copia e Cola</h3>
+
+        <div class="codigo-pix" id="codigoPix">{{ compra.codigo_pix }}</div>
+
+        <button type="button" class="botao" onclick="copiarPix()">
+            Copiar código Pix
+        </button>
+
+        <p id="mensagemCopia" class="aviso"></p>
+
+    </section>
+
+    {% elif compra.pagamento == "Cartão" %}
+
+    <section class="area-pagamento">
+        <h2>Pagamento via Cartão</h2>
+
+        <p>Selecione o tipo de cartão:</p>
+
+        <div class="opcoes-cartao">
+            <label>
+                <input type="radio" name="tipo_cartao"
+                       value="Débito" form="formPagamento"
+                       checked onchange="mostrarParcelas()">
+                Débito
+            </label>
+
+            <label>
+                <input type="radio" name="tipo_cartao"
+                       value="Crédito" form="formPagamento"
+                       onchange="mostrarParcelas()">
+                Crédito
+            </label>
+        </div>
+
+        <div class="parcelas" id="opcoesParcelas" style="display: none;">
+
+            <label for="parcelas">
+                <strong>Quantidade de parcelas:</strong>
+            </label>
+
+            <br>
+
+            <select
+                id="parcelas"
+                name="parcelas"
+                form="formPagamento"
+                data-total="{{ compra.total|float }}"
+            >
+                {% for numero in range(1, 13) %}
+                    <option value="{{ numero }}">{{ numero }}x</option>
+                {% endfor %}
+            </select>
+
+            <p id="valorParcela" class="valor-parcela">
+                Valor de cada parcela: R$ 0,00
+            </p>
+
+            <p class="aviso">
+                Parcelamento sem juros.
+            </p>
+
+        </div>
+
+        <p>Cartão para demonstração:</p>
+
+        <div class="cartao-demo">
+            <p>ATELIÊ ÍRIS</p>
+
+            <p class="numero-cartao editavel"
+               contenteditable="true"
+               spellcheck="false">
+                0000 0000 0000 0000
+            </p>
+
+            <div class="dados-cartao">
+                <div>
+                    <small>TITULAR</small>
+                    <p class="editavel" contenteditable="true">
+                        CLIENTE DE TESTE
+                    </p>
+                </div>
+
+                <div>
+                    <small>VALIDADE</small>
+                    <p class="editavel" contenteditable="true">
+                        12/30
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% else %}
+
+    <p class="aviso">
+        Forma de pagamento não reconhecida.
+        Volte e selecione Pix ou Cartão.
+    </p>
+
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('pagamento') }}" id="formPagamento">
+        <button type="submit" class="botao">
+            Confirmar compra
+        </button>
+    </form>
+
+    <a href="{{ url_for('finalizar_compra') }}" class="botao botao-voltar">
+        Voltar
+    </a>
+
+</main>
+
+<script>
+    const qr = document.getElementById("qrCode");
+
+    if (qr) {
+        for (let linha = 0; linha < 21; linha++) {
+            for (let coluna = 0; coluna < 21; coluna++) {
+                const celula = document.createElement("div");
+                celula.classList.add("qr-celula");
+
+                const marcador =
+                    (linha < 7 && coluna < 7) ||
+                    (linha < 7 && coluna > 13) ||
+                    (linha > 13 && coluna < 7);
+
+                let escura;
+
+                if (marcador) {
+                    const l = linha < 7 ? linha : linha - 14;
+                    const c = coluna < 7 ? coluna : coluna - 14;
+
+                    escura =
+                        l === 0 || l === 6 ||
+                        c === 0 || c === 6 ||
+                        (l >= 2 && l <= 4 && c >= 2 && c <= 4);
+                } else {
+                    escura = ((linha * 7 + coluna * 11 + linha * coluna) % 3 !== 0);
+                }
+
+                if (escura) celula.classList.add("escura");
+                qr.appendChild(celula);
+            }
+        }
+    }
+
+    function atualizarValorParcela() {
+        const parcelas = document.getElementById("parcelas");
+        const resultado = document.getElementById("valorParcela");
+
+        if (!parcelas || !resultado) return;
+
+        const total = Number(parcelas.dataset.total);
+        const quantidade = Number(parcelas.value);
+
+        if (!Number.isFinite(total) || quantidade < 1) return;
+
+        const valor = total / quantidade;
+
+        resultado.innerText =
+            "Valor de cada parcela: " +
+            valor.toLocaleString("pt-BR", {
+                style: "currency",
+                currency: "BRL"
+            });
+    }
+
+    function mostrarParcelas() {
+        const tipo = document.querySelector(
+            'input[name="tipo_cartao"]:checked'
+        );
+
+        const opcoes = document.getElementById("opcoesParcelas");
+        const parcelas = document.getElementById("parcelas");
+
+        if (!tipo || !opcoes || !parcelas) return;
+
+        if (tipo.value === "Crédito") {
+            opcoes.style.display = "block";
+            atualizarValorParcela();
+        } else {
+            opcoes.style.display = "none";
+            parcelas.value = "1";
+        }
+    }
+
+    const seletorParcelas = document.getElementById("parcelas");
+
+    if (seletorParcelas) {
+        seletorParcelas.addEventListener(
+            "change",
+            atualizarValorParcela
+        );
+    }
+
+    function copiarPix() {
+        const codigo = document.getElementById("codigoPix").innerText;
+        const mensagem = document.getElementById("mensagemCopia");
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(codigo)
+                .then(() => mensagem.innerText = "Código copiado!")
+                .catch(() => mensagem.innerText = "Não foi possível copiar.");
+        } else {
+            const campo = document.createElement("textarea");
+            campo.value = codigo;
+            document.body.appendChild(campo);
+            campo.select();
+
+            try {
+                document.execCommand("copy");
+                mensagem.innerText = "Código copiado!";
+            } catch (erro) {
+                mensagem.innerText = "Não foi possível copiar.";
+            }
+
+            document.body.removeChild(campo);
+        }
+    }
+
+    mostrarParcelas();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,212 @@
+
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/style.css') }}">
+
+    <title>Novo cliente</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            margin: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex !important;
+            flex-direction: column;
+            align-items: center !important;
+            padding: 30px 15px;
+            background: #D6CCC2;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body > main {
+            display: block !important;
+            float: none !important;
+            position: static !important;
+            transform: none !important;
+
+            width: 620px !important;
+            max-width: 100% !important;
+            margin: 0 auto !important;
+            padding: 30px !important;
+
+            background: #ffffff !important;
+            border-radius: 22px !important;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+        }
+
+        main header {
+            width: 100%;
+            padding: 25px 20px;
+            margin-bottom: 25px;
+            background: #f4ede7;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .logo-container img {
+            display: block;
+            margin: 0 auto;
+            border-radius: 50%;
+            width: 165px;
+            height: 165px;
+            object-fit: cover;
+        }
+
+        h1 {
+            color: #4b3b35;
+            text-align: center;
+            font-family: Georgia, serif;
+        }
+
+        h5 {
+            color: #22223b;
+            line-height: 1.5;
+            font-size: 13px;
+        }
+
+        form {
+            width: 100%;
+        }
+
+        form label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 7px;
+            color: #4b3b35;
+        }
+
+        form input {
+            display: block;
+            width: 100% !important;
+            padding: 13px;
+            border: 1px solid #b9aaa0;
+            border-radius: 9px !important;
+            font-size: 15px;
+            background: white;
+        }
+
+        form input:focus {
+            outline: none;
+            border-color: #6b554b;
+            box-shadow: 0 0 4px rgba(107, 85, 75, 0.3);
+        }
+
+        form button {
+            margin-top: 22px;
+            padding: 13px 20px;
+            background: #6b554b;
+            color: white;
+            border: none;
+            border-radius: 10px !important;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        form button:hover {
+            background: #4b3b35;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            body > main {
+                width: 100% !important;
+                padding: 18px !important;
+            }
+
+            main header {
+                padding: 20px 12px;
+            }
+
+            .logo-container img {
+                width: 140px;
+                height: 140px;
+            }
+        }
+    </style>
+</head>
+
+<body class="pagina-cadastro">
+    <main>
+
+        <header>
+            <div class="logo-container">
+                <img
+                    src="{{ url_for('static', filename='img_inicio/img_logo.jpeg') }}"
+                    alt="Íris Ateliê"
+                >
+            </div>
+
+            <h1>Encontre seu vestido</h1>
+
+            <h5>
+                Para ser cliente é necessário preencher corretamente o formulário abaixo
+                com os respectivos dados cadastrais. Os campos são de preenchimento
+                obrigatórios e essenciais para realizarmos o envio do seu futuro pedido.
+            </h5>
+        </header>
+
+        <form action="{{ url_for('salvar_cliente') }}" method="POST">
+
+            <label for="nome">Nome</label>
+            <input
+                id="nome"
+                name="nome"
+                type="text"
+                maxlength="100"
+                required
+                placeholder="Digite o seu nome"
+            >
+
+            <label for="email">Email</label>
+            <input
+                id="email"
+                name="email"
+                type="email"
+                maxlength="120"
+                required
+                placeholder="Digite o seu melhor E-mail"
+            >
+
+            <label for="telefone">Telefone opcional</label>
+            <input
+                id="telefone"
+                name="telefone"
+                type="text"
+                maxlength="20"
+                placeholder="Digite o seu telefone"
+            >
+
+            <label for="cpf">CPF opcional (somente números)</label>
+            <input
+                id="cpf"
+                name="cpf"
+                type="text"
+                maxlength="11"
+                pattern="[0-9]{11}"
+                placeholder="Digite o seu CPF"
+            >
+
+            <button type="submit">Salvar Cadastro</button>
+
+        </form>
+
+    </main>
+
+</body>
+</html>

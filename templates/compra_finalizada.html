@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compra Finalizada | Ateliê Íris</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #D6CCC2;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #22223b;
+        }
+
+        main {
+            width: 100%;
+            max-width: 650px;
+            padding: 40px 30px;
+            background: #fffaf5;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 5px 18px rgba(34, 34, 59, .14);
+        }
+
+        .icone {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eee6df;
+            border-radius: 50%;
+            font-size: 42px;
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+            color: #4b3b35;
+        }
+
+        .mensagem {
+            color: #6b554b;
+            line-height: 1.7;
+        }
+
+        .resumo {
+            padding: 20px;
+            background: #eee6df;
+            border-radius: 12px;
+            text-align: left;
+            margin: 25px 0;
+        }
+
+        .resumo h2 {
+            color: #4b3b35;
+        }
+
+        .resumo p {
+            margin: 12px 0;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .total {
+            font-size: 20px;
+            font-weight: bold;
+            color: #4b3b35;
+            text-align: right;
+        }
+
+        .aviso {
+            font-size: 13px;
+            color: #6b554b;
+            line-height: 1.6;
+            margin-top: 20px;
+        }
+
+        .botao {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 15px;
+            background: #22223b;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .botao:hover {
+            background: #4b3b35;
+        }
+
+        @media(max-width: 500px) {
+            main {
+                padding: 28px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+
+        <div class="icone">✓</div>
+
+        <h1>Compra Finalizada!</h1>
+
+        <p class="mensagem">
+            Obrigado por escolher o Ateliê Íris!
+            <br>
+            Sua compra foi finalizada com sucesso.
+            Esperamos que sua experiência tenha sido especial!
+            <br>Acompanhe a rota do seu pedido pelo email cadastrado.
+        </p>
+
+        <div class="resumo">
+            <h2>Resumo da compra</h2>
+
+            <p><strong>Cliente:</strong> {{ compra.nome }}</p>
+
+            <p><strong>Endereço de entrega:</strong> {{ compra.endereco }}</p>
+
+            <p><strong>Forma de pagamento:</strong> {{ compra.pagamento }}</p>
+
+            {% if compra.pagamento == "Cartão" %}
+
+            <p>
+                <strong>Tipo de cartão:</strong>
+                {{ compra.tipo_cartao }}
+            </p>
+
+            <p>
+                <strong>Parcelas:</strong>
+                {{ compra.parcelas }}x
+            </p>
+
+            {% endif %}
+
+
+            <p>
+                <strong>Total de itens:</strong>
+                {{ compra.quantidade_itens }}
+            </p>
+
+            <hr>
+
+            <p class="total">
+                Total: R$ {{ "{:,.2f}".format(compra.total|float).replace(",", "X").replace(".", ",").replace("X", ".")
+                }}
+            </p>
+        </div>
+
+        <a href="{{ url_for('home') }}" class="botao">
+            Voltar para a página inicial
+        </a>
+
+    </main>
+</body>
+
+</html>

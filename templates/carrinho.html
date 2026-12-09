@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meu Carrinho | Ateliê Íris</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #D6CCC2;
+            color: #22223b;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        main {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 28px;
+            background: #fffaf5;
+            border-radius: 16px;
+            box-shadow: 0 5px 18px rgba(34, 34, 59, 0.14);
+        }
+
+        h1 {
+            color: #4b3b35;
+            font-family: Georgia, "Times New Roman", serif;
+            text-align: center;
+        }
+
+        .mensagem {
+            padding: 12px;
+            margin: 12px 0;
+            background: #eee6df;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 22px 0;
+            background: white;
+        }
+
+        th, td {
+            padding: 13px;
+            border: 1px solid #d6ccc2;
+            text-align: center;
+        }
+
+        th {
+            background: #22223b;
+            color: white;
+        }
+
+        .acoes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .btn, .link {
+            display: inline-block;
+            padding: 11px 16px;
+            border: 0;
+            border-radius: 8px;
+            background: #4b3b35;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn-remover {
+            background: #8b3a3a;
+        }
+
+        .btn-limpar {
+            background: #22223b;
+        }
+
+        .total {
+            text-align: right;
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            main {
+                padding: 15px;
+                overflow-x: auto;
+            }
+
+            th, td {
+                padding: 8px;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* BOTÕES INFERIORES DO CARRINHO */
+
+        .acoes-carrinho {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-top: 25px;
+            gap: 15px;
+        }
+
+        .acoes-carrinho a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 22px;
+            min-width: 175px;
+            border-radius: 10px;
+            color: white !important;
+            text-decoration: none !important;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            font-weight: normal;
+            border: none;
+            transition: 0.3s;
+        }
+
+        /* BOTÃO VOLTAR AO MENU */
+
+        .btn-voltar {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 22px;
+            min-width: 175px;
+            border-radius: 10px;
+            background-color: #4b3b35;
+            color: white !important;
+            text-decoration: none !important;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            font-weight: normal;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .btn-voltar:hover {
+            background-color: #766057;
+            transform: translateY(-2px);
+        }
+
+        /* FINALIZAR COMPRA */
+
+        .acoes-carrinho .btn-finalizar {
+            background-color: #22223b;
+        }
+
+        .acoes-carrinho .btn-finalizar:hover {
+            background-color: #39395c;
+        }
+
+        /* CELULAR */
+
+        @media (max-width: 600px) {
+            .acoes-carrinho {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .acoes-carrinho a {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<main>
+
+    <h1>Meu carrinho</h1>
+
+    {% with mensagens = get_flashed_messages() %}
+        {% if mensagens %}
+            {% for mensagem in mensagens %}
+                <div class="mensagem">
+                    {{ mensagem }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% if itens %}
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Vestido</th>
+                    <th>Tamanho</th>
+                    <th>Preço unitário</th>
+                    <th>Quantidade</th>
+                    <th>Subtotal</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in itens %}
+
+                <tr>
+                    <!-- Nome do vestido -->
+                    <td>{{ item.produto }}</td>
+
+                    <!-- Tamanho -->
+                    <td>{{ item.tamanho or 'Não informado' }}</td>
+
+                    <!-- Preço unitário -->
+                    <td>
+                        R$ {{ "{:,.2f}".format(item.preco|float).replace(",", "X").replace(".", ",").replace("X", ".") }}
+                    </td>
+
+                    <!-- Quantidade -->
+                    <td>{{ item.quantidade }}</td>
+
+                    <!-- Subtotal -->
+                    <td>
+                        R$ {{ "{:,.2f}".format((item.preco|float * item.quantidade|int)).replace(",", "X").replace(".", ",").replace("X", ".") }}
+                    </td>
+
+                    <!-- Ação -->
+                    <td>
+                        <form
+                            action="{{ url_for('remover_carrinho', item_id=item.carrinho_id) }}"
+                            method="POST"
+                        >
+                            <button class="btn btn-remover" type="submit">
+                                Remover
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+        <!-- TOTAL -->
+        <p class="total">
+            Total: R$ {{ "{:,.2f}".format(total|float).replace(",", "X").replace(".", ",").replace("X", ".") }}
+        </p>
+
+        <div class="acoes-carrinho">
+
+            <a href="{{ url_for('home') }}" class="btn-voltar">
+                Voltar ao menu
+            </a>
+
+            <a href="{{ url_for('finalizar_compra') }}" class="btn-finalizar">
+                Finalizar compra
+            </a>
+
+        </div>
+
+    {% else %}
+
+        <p>Seu carrinho está vazio.</p>
+
+        <a href="{{ url_for('home') }}" class="voltar">
+            Voltar ao menu
+        </a>
+
+    {% endif %}
+
+</main>
+
+</body>
+</html>
